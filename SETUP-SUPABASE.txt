@@ -1,0 +1,15 @@
+SUPABASE SETUP (about 5 minutes)
+
+1. Go to https://supabase.com -> New project (free plan is fine).
+2. SQL Editor -> paste everything from supabase-setup.sql -> Run.
+3. Authentication -> Users -> Add user: type YOUR email + a strong password.
+   This is your owner login for admin.html.
+4. Authentication -> Sign In / Providers -> switch OFF "Allow new users to sign up".
+5. Project Settings -> API: copy "Project URL" and the "anon public" key.
+   Paste them into config.js.
+6. Upload the whole folder to your host. Open yourwebsite/admin.html and log in.
+
+Every booking from the website form is saved there. The dashboard shows how many
+people booked each month, by service, with status, call and WhatsApp buttons.
+
+NEVER put the "service_role" key in config.js. Only the anon key.

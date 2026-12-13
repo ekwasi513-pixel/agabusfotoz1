@@ -223,3 +223,8 @@ body.loading{overflow:hidden}
 .bar{width:210px;height:4px;background:#2a2a36;border-radius:4px;margin:0 auto .6rem;overflow:hidden}
 .bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold-d),var(--gold));border-radius:4px}
 .load-pct{font-size:.8rem;color:var(--muted);letter-spacing:2px}
+
+.saved{color:#6ee7a0;font-size:.85rem;margin-bottom:.8rem}
+.saved.warn{color:#ffd27a}
+.admin-link{display:inline-block;margin-top:.8rem;font-size:.75rem;color:#555;letter-spacing:1px}
+.admin-link:hover{color:var(--gold)}

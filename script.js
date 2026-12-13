@@ -307,13 +307,55 @@ function valid(){
   if (bad.length) err.textContent = "Please provide " + bad.join(", ") + ".";
   return !bad.length;
 }
-$("#bookForm").onsubmit = ev => {
+/* ---- Save booking to Supabase (if configured), then open WhatsApp / email ---- */
+const saveMsg = $("#saveMsg");
+function dbClient(){
+  const c = window.SUPABASE_CONFIG;
+  if (!c || !c.url || !c.anonKey || c.url.includes("YOUR_") || !window.supabase) return null;
+  return window.supabase.createClient(c.url, c.anonKey);
+}
+async function saveBooking(){
+  const db = dbClient();
+  if (!db) return "skipped";
+  const g = id => $(id).value.trim();
+  const e = estimate();
+  const row = {
+    name: g("#fName").slice(0,120), phone: g("#fPhone").slice(0,30),
+    email: g("#fEmail") || null,
+    service: SERVICES.find(s => s.id === fService.value).name,
+    package: fPackage.selectedOptions[0].text.slice(0,200),
+    preferred_date: g("#fDate") || null, preferred_time: g("#fTime") || null,
+    express: $("#fExpress").value === "Yes",
+    estimated_total: e ? e.total : null,
+    message: g("#fMsg") ? g("#fMsg").slice(0,1000) : null
+  };
+  try{
+    const res = await Promise.race([
+      db.from("bookings").insert(row),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 6000))
+    ]);
+    return res.error ? "failed" : "saved";
+  }catch(_){ return "failed"; }
+}
+function showSave(state){
+  saveMsg.hidden = state === "skipped";
+  saveMsg.classList.toggle("warn", state === "failed");
+  saveMsg.textContent = state === "saved" ? "✓ Your booking request has been recorded."
+    : state === "failed" ? "We couldn't record it online, but your message will still go to us directly." : "";
+}
+$("#bookForm").onsubmit = async ev => {
   ev.preventDefault();
   if (!valid()) return;
-  window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(buildMessage())}`, "_blank");
+  const win = window.open("", "_blank");          // open now so pop-up blockers allow it
+  const btn = ev.submitter; if (btn){ btn.disabled = true; btn.textContent = "Sending…"; }
+  const state = await saveBooking(); showSave(state);
+  const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(buildMessage())}`;
+  if (win) win.location = url; else location.href = url;
+  if (btn){ btn.disabled = false; btn.textContent = "Send via WhatsApp"; }
 };
-$("#mailBtn").onclick = () => {
+$("#mailBtn").onclick = async () => {
   if (!valid()) return;
+  showSave(await saveBooking());
   location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("Booking Request – " + $("#fName").value.trim())}&body=${encodeURIComponent(buildMessage())}`;
 };
 

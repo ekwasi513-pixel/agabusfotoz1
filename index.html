@@ -158,6 +158,7 @@
       <label>Extra details<textarea id="fMsg" rows="3" placeholder="Location, number of people, special requests…"></textarea></label>
       <p class="est" id="estimate"></p>
       <p class="error" id="formError" hidden></p>
+      <p class="saved" id="saveMsg" hidden></p>
       <div class="form-actions">
         <button type="submit" class="btn wa">Send via WhatsApp</button>
         <button type="button" class="btn btn-ghost" id="mailBtn">Send via Email</button>
@@ -188,6 +189,7 @@
 <footer class="footer">
   <img src="images/logo.png" alt="Agabus Fotoz" onerror="this.style.display='none'">
   <p>&copy; <span id="yr"></span> Agabus Fotoz. All rights reserved.</p>
+  <a class="admin-link" href="admin.html">Owner login</a>
 </footer>
 
 <!-- Floating buttons -->
@@ -202,6 +204,8 @@
   <img id="lbImg" alt="">
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

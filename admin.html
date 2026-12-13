@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Agabus Fotoz | Owner Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body{padding:2rem 5%}
+    .top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;max-width:1200px;margin:0 auto 1.6rem}
+    .top h1{font-size:1.7rem}.top h1 b{color:var(--gold)}
+    .wrap{max-width:1200px;margin:0 auto}
+    .login{max-width:380px;margin:12vh auto 0}
+    .login .form{padding:2rem}
+    .login h1{text-align:center;margin-bottom:1.2rem}
+    .controls{display:flex;flex-wrap:wrap;gap:.8rem;align-items:end;margin-bottom:1.4rem}
+    .controls label{font-size:.75rem;color:var(--muted);display:block}
+    .controls input,.controls select{margin-top:.3rem;padding:.6rem .8rem;background:#12121a;color:#fff;border:1px solid #33333f;border-radius:10px;font:400 .9rem 'Poppins',sans-serif;color-scheme:dark}
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem;margin-bottom:1.6rem}
+    .stat{background:var(--ink2);border:1px solid #2a2a36;border-radius:14px;padding:1.1rem 1.2rem}
+    .stat strong{display:block;font:700 2.1rem 'Playfair Display',serif;color:var(--gold);line-height:1.1}
+    .stat span{font-size:.78rem;color:var(--muted)}
+    .panel{background:var(--ink2);border:1px solid #2a2a36;border-radius:14px;padding:1.2rem;margin-bottom:1.6rem}
+    .panel h2{font-size:1.15rem;margin-bottom:.9rem}
+    .bars .b{display:grid;grid-template-columns:170px 1fr 34px;gap:.7rem;align-items:center;font-size:.85rem;margin:.35rem 0}
+    .bars .track{height:10px;background:#252530;border-radius:8px;overflow:hidden}
+    .bars .fill{height:100%;background:linear-gradient(90deg,var(--gold-d),var(--gold));border-radius:8px}
+    .tbl{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;font-size:.85rem;min-width:860px}
+    th,td{text-align:left;padding:.65rem .6rem;border-bottom:1px solid #26262f;vertical-align:top}
+    th{color:var(--muted);font-weight:500;font-size:.75rem;text-transform:uppercase;letter-spacing:1px}
+    td select{background:#12121a;color:#fff;border:1px solid #33333f;border-radius:8px;padding:.3rem;font:inherit}
+    td a{color:var(--gold)}
+    .tag{display:inline-block;padding:.1rem .6rem;border-radius:999px;font-size:.7rem}
+    .empty{color:var(--muted);text-align:center;padding:1.6rem}
+    .msg{font-size:.85rem;margin-top:.8rem}.msg.err{color:#ff7b7b}
+    .btn-sm{padding:.45rem 1rem;font-size:.8rem}
+    [hidden]{display:none!important}
+    @media(max-width:600px){.bars .b{grid-template-columns:110px 1fr 28px}}
+  </style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<section class="login" id="loginView">
+  <form class="form" id="loginForm">
+    <h1>Owner <b style="color:var(--gold)">Login</b></h1>
+    <label>Email<input type="email" id="lEmail" required autocomplete="username"></label>
+    <label>Password<input type="password" id="lPass" required autocomplete="current-password"></label>
+    <button class="btn" type="submit" style="width:100%">Sign in</button>
+    <p class="msg err" id="loginErr" hidden></p>
+    <p class="msg"><a href="index.html" style="color:var(--muted)">&larr; Back to website</a></p>
+  </form>
+</section>
+
+<!-- DASHBOARD -->
+<main id="dashView" hidden>
+  <div class="top">
+    <h1>Agabus <b>Fotoz</b> · Bookings</h1>
+    <div><a class="btn btn-sm btn-ghost" href="index.html">View site</a> <button class="btn btn-sm" id="logout">Log out</button></div>
+  </div>
+  <div class="wrap">
+    <div class="controls">
+      <label>Month<br><input type="month" id="month"></label>
+      <label>Count by<br>
+        <select id="mode">
+          <option value="created_at">Date the client booked</option>
+          <option value="preferred_date">Date of the photoshoot</option>
+        </select>
+      </label>
+      <button class="btn btn-sm btn-ghost" id="refresh">Refresh</button>
+      <button class="btn btn-sm btn-ghost" id="csv">Download CSV</button>
+    </div>
+    <p class="msg err" id="dashErr" hidden></p>
+
+    <div class="stats">
+      <div class="stat"><strong id="sTotal">0</strong><span>People booked this month</span></div>
+      <div class="stat"><strong id="sNew">0</strong><span>New (not yet confirmed)</span></div>
+      <div class="stat"><strong id="sConf">0</strong><span>Confirmed</span></div>
+      <div class="stat"><strong id="sDone">0</strong><span>Completed</span></div>
+      <div class="stat"><strong id="sCan">0</strong><span>Cancelled</span></div>
+      <div class="stat"><strong id="sVal">GH₵ 0</strong><span>Estimated value (excl. cancelled)</span></div>
+    </div>
+
+    <div class="panel"><h2>Bookings by service</h2><div class="bars" id="bars"></div></div>
+
+    <div class="panel">
+      <h2>All bookings</h2>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Booked</th><th>Client</th><th>Service / Package</th><th>Shoot date</th><th>Est.</th><th>Status</th><th>Contact</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cedi = n => "GH₵ " + Math.round(n).toLocaleString("en-GH");
+const cfg = window.SUPABASE_CONFIG || {};
+let db = null, current = [];
+
+if (!cfg.url || cfg.url.includes("YOUR_") || !window.supabase){
+  $("#loginErr").hidden = false;
+  $("#loginErr").textContent = "Supabase is not set up yet. Add your URL and anon key in config.js.";
+} else {
+  db = window.supabase.createClient(cfg.url, cfg.anonKey);
+  db.auth.getSession().then(({ data }) => data.session ? showDash() : null);
+}
+
+$("#loginForm").onsubmit = async e => {
+  e.preventDefault(); if (!db) return;
+  const { error } = await db.auth.signInWithPassword({ email:$("#lEmail").value.trim(), password:$("#lPass").value });
+  $("#loginErr").hidden = !error;
+  if (error) $("#loginErr").textContent = "Login failed. Check your email and password.";
+  else showDash();
+};
+$("#logout").onclick = async () => { await db.auth.signOut(); location.reload(); };
+
+function showDash(){
+  $("#loginView").hidden = true; $("#dashView").hidden = false;
+  const d = new Date(); $("#month").value = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;
+  load();
+}
+$("#month").onchange = $("#mode").onchange = $("#refresh").onclick = () => load();
+
+async function load(){
+  const [y, m] = $("#month").value.split("-").map(Number), mode = $("#mode").value;
+  const start = new Date(y, m-1, 1), end = new Date(y, m, 1);
+  const pad = n => String(n).padStart(2,"0");
+  const lo = mode === "created_at" ? start.toISOString() : `${y}-${pad(m)}-01`;
+  const hi = mode === "created_at" ? end.toISOString() : `${end.getFullYear()}-${pad(end.getMonth()+1)}-01`;
+  const { data, error } = await db.from("bookings").select("*").gte(mode, lo).lt(mode, hi)
+    .order(mode, { ascending:false }).limit(1000);
+  $("#dashErr").hidden = !error;
+  if (error){ $("#dashErr").textContent = "Could not load bookings: " + error.message; return; }
+  current = data; render();
+}
+
+function render(){
+  const list = current, c = s => list.filter(b => b.status === s).length;
+  $("#sTotal").textContent = list.length;
+  $("#sNew").textContent = c("new"); $("#sConf").textContent = c("confirmed");
+  $("#sDone").textContent = c("completed"); $("#sCan").textContent = c("cancelled");
+  $("#sVal").textContent = cedi(list.filter(b => b.status !== "cancelled").reduce((a, b) => a + (+b.estimated_total || 0), 0));
+
+  const by = {}; list.forEach(b => by[b.service] = (by[b.service] || 0) + 1);
+  const max = Math.max(1, ...Object.values(by));
+  $("#bars").innerHTML = Object.keys(by).length
+    ? Object.entries(by).sort((a, b) => b[1] - a[1]).map(([k, v]) =>
+        `<div class="b"><span>${esc(k)}</span><div class="track"><div class="fill" style="width:${v/max*100}%"></div></div><b>${v}</b></div>`).join("")
+    : '<p class="empty">No bookings this month yet.</p>';
+
+  $("#rows").innerHTML = list.length ? list.map(b => {
+    const wa = String(b.phone).replace(/\D/g, "").replace(/^0/, "233");
+    const booked = new Date(b.created_at).toLocaleDateString("en-GB", { day:"2-digit", month:"short", year:"numeric" });
+    return `<tr>
+      <td>${booked}</td>
+      <td><b>${esc(b.name)}</b>${b.email ? `<br><small>${esc(b.email)}</small>` : ""}${b.message ? `<br><small title="${esc(b.message)}">📝 ${esc(b.message.slice(0,60))}${b.message.length>60?"…":""}</small>` : ""}</td>
+      <td>${esc(b.service)}<br><small>${esc(b.package || "")}</small>${b.express ? '<br><small style="color:var(--gold)">⚡ Express</small>' : ""}</td>
+      <td>${esc(b.preferred_date || "-")}${b.preferred_time ? "<br><small>" + esc(b.preferred_time) + "</small>" : ""}</td>
+      <td>${b.estimated_total ? cedi(b.estimated_total) : "-"}</td>
+      <td><select data-id="${esc(b.id)}">${["new","confirmed","completed","cancelled"].map(s => `<option ${s===b.status?"selected":""}>${s}</option>`).join("")}</select></td>
+      <td><a href="tel:${esc(b.phone)}">Call</a> · <a target="_blank" rel="noopener" href="https://wa.me/${wa}">WhatsApp</a></td>
+    </tr>`;}).join("") : '<tr><td colspan="7" class="empty">No bookings found for this period.</td></tr>';
+
+  document.querySelectorAll("td select[data-id]").forEach(sel => sel.onchange = async () => {
+    const { error } = await db.from("bookings").update({ status: sel.value }).eq("id", sel.dataset.id);
+    if (error){ alert("Could not update: " + error.message); return load(); }
+    current.find(b => b.id === sel.dataset.id).status = sel.value; render();
+  });
+}
+
+$("#csv").onclick = () => {
+  const cols = ["created_at","name","phone","email","service","package","preferred_date","preferred_time","express","estimated_total","status","message"];
+  const q = v => '"' + String(v ?? "").replace(/"/g, '""') + '"';
+  const csv = [cols.join(","), ...current.map(b => cols.map(k => q(b[k])).join(","))].join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type:"text/csv" }));
+  a.download = `bookings-${$("#month").value}.csv`; a.click();
+};
+</script>
+</body>
+</html>
