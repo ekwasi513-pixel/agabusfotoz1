@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agabus Fotoz | Photography & Booking</title>
+  <meta name="description" content="Agabus Fotoz - professional photography for events, studio sessions, weddings & engagements, outdoor shoots, kids, models and graduation. Book online.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <a href="#home" class="brand">
+    <img src="images/logo.png" alt="" onerror="this.style.display='none'">
+    <span>AGABUS <b>FOTOZ</b></span>
+  </a>
+  <nav class="menu" id="menu">
+    <a href="#services">Services</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact</a>
+    <a href="#booking" class="btn btn-sm">Book Now</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+
+<!-- HERO SLIDESHOW -->
+<section class="hero" id="home">
+  <div class="slides" id="heroSlides"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="eyebrow">Photography Studio · Ghana</p>
+    <h1>We capture the moments<br>that <em>matter most</em></h1>
+    <p class="lead">Weddings, events, studio sessions, graduations, kids and more — beautifully shot, carefully edited.</p>
+    <div class="hero-cta">
+      <a href="#booking" class="btn">Book a Session</a>
+      <a href="#services" class="btn btn-ghost">Explore Services</a>
+    </div>
+    <div class="slide-label"><span id="slideTag">Studio Session</span></div>
+  </div>
+  <div class="dots" id="heroDots"></div>
+  <a href="#services" class="scroll-hint" aria-label="Scroll down"></a>
+</section>
+
+<!-- STATS STRIP -->
+<section class="strip">
+  <div><strong>7</strong><span>Photography Services</span></div>
+  <div><strong>3 Days</strong><span>Editing Turnaround</span></div>
+  <div><strong>50%</strong><span>Deposit Secures Your Slot</span></div>
+  <div><strong>Flexible</strong><span>Packages to Fit Your Budget</span></div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="head reveal">
+    <p class="eyebrow">What We Do</p>
+    <h2>Our Photography Services</h2>
+    <p>From intimate portraits to big celebrations, choose the service that fits your story.</p>
+  </div>
+  <div class="grid" id="serviceGrid"></div>
+</section>
+
+<!-- GALLERY CAROUSEL -->
+<section class="section dark" id="gallery">
+  <div class="head reveal">
+    <p class="eyebrow">Portfolio</p>
+    <h2>Recent Work</h2>
+    <p>A look at moments we've captured. Tap a photo to view it larger.</p>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="showcase reveal">
+    <div class="showcase-stage" id="stage"></div>
+    <button class="arrow prev" id="prev" aria-label="Previous">&#10094;</button>
+    <button class="arrow next" id="next" aria-label="Next">&#10095;</button>
+    <div class="showcase-caption"><span id="stageCat"></span></div>
+  </div>
+  <div class="thumbs" id="thumbs"></div>
+</section>
+
+<!-- PRICING -->
+<section class="section" id="pricing">
+  <div class="head reveal">
+    <p class="eyebrow">Price Guide</p>
+    <h2>Packages & Pricing</h2>
+    <p>Prices in Ghana Cedis (GH₵). Have a different budget? Share it with us — we're always open to negotiation.</p>
+  </div>
+  <div class="tabs" id="priceTabs"></div>
+  <div class="toggle-wrap" id="wedToggle" hidden>
+    <button class="chip active" data-mode="p">Pictures Only</button>
+    <button class="chip" data-mode="pv">Pictures & Videos</button>
+  </div>
+  <div class="cards" id="priceCards"></div>
+  <ul class="notes" id="priceNotes"></ul>
+</section>
+
+<!-- BOOKING -->
+<section class="section dark" id="booking">
+  <div class="booking-wrap">
+    <div class="booking-info reveal">
+      <p class="eyebrow">Reserve Your Date</p>
+      <h2>Book a Session</h2>
+      <p>Fill in the form and your request goes straight to us on WhatsApp (or email). We'll confirm availability and next steps.</p>
+      <ul class="checks">
+        <li>Outdoor & kids shoots: book at least 4 days ahead</li>
+        <li>Deposit required to secure your slot</li>
+        <li>Express shoots available for a small extra fee</li>
+        <li>Wedding & engagement: 70% to secure booking</li>
+      </ul>
+      <details class="pay">
+        <summary>Payment methods &amp; details</summary>
+        <p><b>Methods:</b> Mobile Money, Cash, Bank</p>
+        <p><b>Bank:</b> Fidelity Bank, Sefwi Wiawso branch<br>Account Name: Afukaah Emmanuel<br>Account No: 2400895286910</p>
+        <p><b>MoMo:</b> 0532 742494 (Afukaah Emmanuel)</p>
+        <p class="small">Money paid is not refundable. Please agree to the terms before payment.</p>
+      </details>
+    </div>
+
+    <form class="form reveal" id="bookForm" novalidate>
+      <div class="row">
+        <label>Full Name<input type="text" id="fName" placeholder="Your name" required></label>
+        <label>Phone / WhatsApp<input type="tel" id="fPhone" placeholder="05XXXXXXXX" required></label>
+      </div>
+      <div class="row">
+        <label>Email (optional)<input type="email" id="fEmail" placeholder="you@email.com"></label>
+        <label>Service<select id="fService" required></select></label>
+      </div>
+      <div class="row">
+        <label>Package<select id="fPackage"></select></label>
+        <label>Preferred Date<input type="date" id="fDate" required></label>
+      </div>
+      <div class="row">
+        <label>Preferred Time<input type="time" id="fTime"></label>
+        <label>Express delivery?
+          <select id="fExpress">
+            <option value="No">No, standard timing</option>
+            <option value="Yes">Yes, event is within 1–3 days</option>
+          </select>
+        </label>
+      </div>
+      <label>Extra details<textarea id="fMsg" rows="3" placeholder="Location, number of people, special requests…"></textarea></label>
+      <p class="est" id="estimate"></p>
+      <p class="error" id="formError" hidden></p>
+      <div class="form-actions">
+        <button type="submit" class="btn wa">Send via WhatsApp</button>
+        <button type="button" class="btn btn-ghost" id="mailBtn">Send via Email</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="head reveal">
+    <p class="eyebrow">Get in Touch</p>
+    <h2>Let's Create Something Beautiful</h2>
+  </div>
+  <div class="contact-cards">
+    <a class="c-card reveal" href="tel:+233540413454">
+      <i>&#9990;</i><h3>Call Us</h3><p>0540 413 454</p>
+    </a>
+    <a class="c-card reveal" href="https://wa.me/233540413454" target="_blank" rel="noopener">
+      <i>&#128172;</i><h3>WhatsApp</h3><p>0540 413 454</p>
+    </a>
+    <a class="c-card reveal" href="mailto:Agabusfotoz@gmail.com">
+      <i>&#9993;</i><h3>Email</h3><p>Agabusfotoz@gmail.com</p>
+    </a>
+  </div>
+</section>
+
+<footer class="footer">
+  <img src="images/logo.png" alt="Agabus Fotoz" onerror="this.style.display='none'">
+  <p>&copy; <span id="yr"></span> Agabus Fotoz. All rights reserved.</p>
+</footer>
+
+<!-- Floating buttons -->
+<a class="float-wa" href="https://wa.me/233540413454?text=Hello%20Agabus%20Fotoz%2C%20I%27d%20like%20to%20make%20a%20booking." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <span style="font-size:28px;line-height:1">&#128172;</span>
+</a>
+<a class="float-top" href="#home" id="toTop" aria-label="Back to top">&#8593;</a>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-close" id="lbClose" aria-label="Close">&times;</button>
+  <img id="lbImg" alt="">
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
