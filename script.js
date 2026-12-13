@@ -14,16 +14,16 @@ const SERVICES = [
     pics:["studio-1.jpg","studio-2.jpg","studio-3.jpg"] },
   { id:"wedding",  name:"Wedding & Engagement",  cat:"Wedding & Engagement",
     desc:"From traditional engagement to white wedding, we tell your love story beautifully.",
-    pics:["wedding-1.jpg","engagement-1.jpg"] },
+    pics:["wedding-1.jpg","wedding-6.jpg","wedding-2.jpg","engagement-1.jpg","wedding-5.jpg","wedding-4.jpg","wedding-3.jpg"] },
   { id:"outdoor",  name:"Outdoor Shoot",         cat:"Outdoor",
     desc:"Natural light, lush locations and vibrant colours for birthdays, lifestyle and fashion.",
-    pics:["outdoor-1.jpg","engagement-1.jpg"] },
+    pics:["outdoor-1.jpg","outdoor-2.jpg","outdoor-3.jpg","outdoor-4.jpg"] },
   { id:"kids",     name:"Kids Photoshoot",       cat:"Kids",
     desc:"Playful, adorable portraits that freeze those precious early years.",
     pics:["kids-1.jpg","kids-2.jpg"] },
   { id:"model",    name:"Model Shoot",           cat:"Model",
     desc:"Editorial and fashion-forward shoots to build a standout portfolio.",
-    pics:["model-1.jpg","model-2.jpg","model-3.jpg","model-4.jpg"] },
+    pics:["model-1.jpg","model-4.jpg","model-2.jpg","model-3.jpg","model-5.jpg","model-6.jpg","model-7.jpg","model-8.jpg"] },
   { id:"graduation", name:"Graduation",          cat:"Graduation",
     desc:"Cap, gown and kente — celebrate your hard-earned achievement in style.",
     pics:["graduation-1.jpg","graduation-2.jpg"] }
@@ -31,20 +31,19 @@ const SERVICES = [
 
 /* Hero slides, shown one after another */
 const HERO = [
+  ["event-1.jpg","Event Coverage"],
   ["studio-1.jpg","Studio Session"],
   ["wedding-1.jpg","Wedding & Engagement"],
-  ["graduation-1.jpg","Graduation"],
-  ["event-1.jpg","Event Coverage"],
-  ["outdoor-1.jpg","Outdoor Shoot"],
+  ["outdoor-3.jpg","Outdoor Shoot"],
   ["kids-2.jpg","Kids Photoshoot"],
-  ["model-2.jpg","Model Shoot"]
+  ["model-1.jpg","Model Shoot"],
+  ["graduation-1.jpg","Graduation"]
 ];
 
 /* Gallery list */
 const GALLERY = [];
-SERVICES.forEach(s => s.pics.forEach(p => {
-  if (!GALLERY.find(g => g.file === p)) GALLERY.push({ file:p, cat:s.cat });
-}));
+SERVICES.forEach(s => s.pics.forEach(p => GALLERY.push({ file:p, cat:s.cat })));
+const GALLERY_ALL = GALLERY.filter((g, n) => GALLERY.findIndex(x => x.file === g.file) === n);
 
 /* ---------- Pricing (from the price guide) ---------- */
 const PRICING = {
@@ -157,7 +156,7 @@ $("#yr").textContent = new Date().getFullYear();
 /* ---------- Gallery carousel ---------- */
 (function gallery(){
   const stage = $("#stage"), thumbs = $("#thumbs"), cap = $("#stageCat"), filters = $("#filters");
-  let list = GALLERY, i = 0, timer, filter = "All";
+  let list = GALLERY_ALL, i = 0, timer, filter = "All";
 
   ["All", ...SERVICES.map(s => s.cat)].forEach(c => {
     const b = document.createElement("button");
@@ -165,7 +164,7 @@ $("#yr").textContent = new Date().getFullYear();
     b.onclick = () => {
       filter = c;
       filters.querySelectorAll(".chip").forEach(x => x.classList.toggle("active", x === b));
-      list = c === "All" ? GALLERY : GALLERY.filter(g => g.cat === c);
+      list = c === "All" ? GALLERY_ALL : GALLERY.filter(g => g.cat === c);
       build();
     };
     filters.appendChild(b);
@@ -319,3 +318,16 @@ const io = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
 }), { threshold:.12 });
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+/* ---------- 3-second loading screen ---------- */
+(function loader(){
+  const el = $("#loader"), bar = $("#loadBar"), pct = $("#loadPct"), DUR = 3000, t0 = performance.now();
+  function tick(now){
+    const p = Math.min((now - t0) / DUR, 1);
+    bar.style.width = (p * 100) + "%"; pct.textContent = Math.round(p * 100);
+    if (p < 1) return requestAnimationFrame(tick);
+    el.classList.add("hide"); document.body.classList.remove("loading");
+    setTimeout(() => el.remove(), 900);
+  }
+  requestAnimationFrame(tick);
+})();
