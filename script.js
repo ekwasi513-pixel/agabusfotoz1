@@ -11,7 +11,7 @@ const SERVICES = [
     pics:["event-1.jpg","event-2.jpg"] },
   { id:"studio",   name:"Studio Session",        cat:"Studio Session",
     desc:"Clean, dramatic studio lighting for portraits, branding and creative concepts.",
-    pics:["studio-1.jpg","studio-2.jpg","studio-3.jpg"] },
+    pics:["studio-1.jpg","studio-2.jpg","studio-3.jpg","studio-4.jpg","studio-5.jpg","studio-6.jpg"] },
   { id:"wedding",  name:"Wedding & Engagement",  cat:"Wedding & Engagement",
     desc:"From traditional engagement to white wedding, we tell your love story beautifully.",
     pics:["wedding-1.jpg","wedding-6.jpg","wedding-2.jpg","engagement-1.jpg","wedding-5.jpg","wedding-4.jpg","wedding-3.jpg"] },
@@ -20,13 +20,16 @@ const SERVICES = [
     pics:["outdoor-1.jpg","outdoor-2.jpg","outdoor-3.jpg","outdoor-4.jpg"] },
   { id:"kids",     name:"Kids Photoshoot",       cat:"Kids",
     desc:"Playful, adorable portraits that freeze those precious early years.",
-    pics:["kids-1.jpg","kids-2.jpg"] },
+    pics:["kids-1.jpg","kids-2.jpg","kids-3.jpg","kids-4.jpg"] },
   { id:"model",    name:"Model Shoot",           cat:"Model",
     desc:"Editorial and fashion-forward shoots to build a standout portfolio.",
     pics:["model-1.jpg","model-4.jpg","model-2.jpg","model-3.jpg","model-5.jpg","model-6.jpg","model-7.jpg","model-8.jpg"] },
   { id:"graduation", name:"Graduation",          cat:"Graduation",
     desc:"Cap, gown and kente — celebrate your hard-earned achievement in style.",
-    pics:["graduation-1.jpg","graduation-2.jpg"] }
+    pics:["graduation-1.jpg","graduation-2.jpg","graduation-3.jpg","graduation-4.jpg","graduation-5.jpg"] },
+  { id:"maternity", name:"Maternity Shoot",     cat:"Maternity",
+    desc:"Elegant, glowing portraits that celebrate the beauty of motherhood-to-be.",
+    pics:["maternity-1.jpg","maternity-2.jpg","maternity-3.jpg"] }
 ];
 
 /* Hero slides, shown one after another */
@@ -37,7 +40,8 @@ const HERO = [
   ["outdoor-3.jpg","Outdoor Shoot"],
   ["kids-2.jpg","Kids Photoshoot"],
   ["model-1.jpg","Model Shoot"],
-  ["graduation-1.jpg","Graduation"]
+  ["graduation-1.jpg","Graduation"],
+  ["maternity-1.jpg","Maternity Shoot"]
 ];
 
 /* Gallery list */
