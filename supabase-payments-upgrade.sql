@@ -7,3 +7,5 @@ drop policy if exists "visitors can create bookings" on public.bookings;
 create policy "visitors can create bookings"
   on public.bookings for insert to anon
   with check (status = 'new' and amount_paid = 0 and agreed_total is null);
+
+notify pgrst, 'reload schema';
