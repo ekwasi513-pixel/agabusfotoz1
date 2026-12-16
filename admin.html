@@ -68,7 +68,7 @@
 <!-- DASHBOARD -->
 <main id="dashView" hidden>
   <div class="top">
-    <h1>Agabus <b>Fotoz</b> · Bookings <small style="font:400 .7rem Poppins;color:var(--muted)">v4 payments</small></h1>
+    <h1>Agabus <b>Fotoz</b> · Bookings <small style="font:400 .7rem Poppins;color:var(--muted)">v5 payments</small></h1>
     <div><a class="btn btn-sm btn-ghost" href="index.html">View site</a> <button class="btn btn-sm" id="logout">Log out</button></div>
   </div>
   <div class="wrap">
@@ -83,10 +83,11 @@
       <button class="btn btn-sm btn-ghost" id="refresh">Refresh</button>
       <button class="btn btn-sm btn-ghost" id="csv">Download CSV</button>
     </div>
+    <p id="projLine" style="font-size:.82rem;color:var(--muted);margin-bottom:1rem"></p>
     <p class="msg err" id="dashErr" hidden></p>
     <div id="fixBox" hidden style="background:#3a1616;border:1px solid #8a2f2f;border-radius:14px;padding:1.1rem 1.2rem;margin-bottom:1.4rem">
       <b style="color:#ffb3b3">Your database is missing the payment columns.</b>
-      <p style="font-size:.85rem;margin:.5rem 0">Copy the SQL below, paste it in Supabase &rarr; SQL Editor &rarr; Run, then click Re-check.</p>
+      <p style="font-size:.85rem;margin:.5rem 0">This website is connected to Supabase project <b id="refA"></b>. Run the SQL below <b>in that exact project</b>: <a id="sqlLink" target="_blank" rel="noopener" style="color:var(--gold)">open its SQL Editor</a>. Then click Re-check.</p>
       <pre id="fixSql" style="white-space:pre-wrap;background:#12121a;border-radius:10px;padding:.8rem;font-size:.75rem;color:#e8e8f0;user-select:all">alter table public.bookings add column if not exists agreed_total numeric check (agreed_total >= 0);
 alter table public.bookings add column if not exists amount_paid numeric not null default 0 check (amount_paid >= 0);
 
@@ -161,12 +162,19 @@ $("#loginForm").onsubmit = async e => {
 $("#logout").onclick = async () => { await db.auth.signOut(); location.reload(); };
 
 function showDash(){
+  showRef();
   $("#loginView").hidden = true; $("#dashView").hidden = false;
   const d = new Date(); $("#month").value = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;
   load();
 }
 $("#month").onchange = $("#mode").onchange = $("#refresh").onclick = () => load();
 
+const REF = (() => { try { return new URL(cfg.url).hostname.split(".")[0]; } catch(_) { return "?"; } })();
+function showRef(){
+  const link = `https://supabase.com/dashboard/project/${REF}/sql/new`;
+  $("#projLine").innerHTML = `Connected to Supabase project <b style="color:var(--gold)">${esc(REF)}</b> · <a target="_blank" rel="noopener" style="color:var(--gold)" href="${link}">Open this project's SQL Editor</a>`;
+  $("#refA").textContent = REF; $("#sqlLink").href = link;
+}
 async function probe(){
   const { error } = await db.from("bookings").select("amount_paid,agreed_total").limit(1);
   const bad = !!error;
@@ -247,7 +255,7 @@ function toast(msg, bad){
 }
 async function savePay(id, patch){
   const { data, error } = await db.from("bookings").update(patch).eq("id", id).select();
-  if (error){ toast("Not saved: " + error.message, true); return load(); }
+  if (error){ toast("Not saved: " + error.message, true); $("#fixBox").hidden = false; window.scrollTo({ top:0, behavior:"smooth" }); return load(); }
   if (!data || !data.length){
     toast("Not saved: the database refused the change. Log out, log in again, and make sure you ran the payment SQL.", true);
     return load();
