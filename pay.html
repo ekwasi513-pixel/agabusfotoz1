@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agabus Fotoz | Pay for your booking</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body{padding:2rem 5%;background:#0b0b10;color:#fff;font-family:Poppins,sans-serif}
+    main{max-width:420px;margin:6vh auto 0;text-align:center}
+    input{width:100%;box-sizing:border-box;padding:.8rem;margin:.4rem 0 1rem;border-radius:10px;border:1px solid #33333f;background:#12121a;color:#fff;font-size:1rem}
+    button{width:100%;padding:.85rem;margin:.4rem 0;border:0;border-radius:999px;background:#d4a84b;color:#111;font-weight:600;font-size:1rem;cursor:pointer}
+    button:disabled{opacity:.5}
+    p{line-height:1.6}
+    a{color:#d4a84b}
+    [hidden]{display:none!important}
+  </style>
+</head>
+<body>
+<main>
+  <h1>Pay for your booking</h1>
+  <p id="msg">Enter the phone number you used to book.</p>
+
+  <form id="find">
+    <input type="tel" id="phone" required placeholder="e.g. 0541234567" autocomplete="tel">
+    <button type="submit">Find my booking</button>
+  </form>
+
+  <div id="options" hidden>
+    <p id="details"></p>
+    <button type="button" id="deposit"></button>
+    <button type="button" id="full"></button>
+    <p><small>Money paid is not refundable.</small></p>
+  </div>
+
+  <p><a href="index.html">&larr; Back to website</a></p>
+</main>
+
+<script>
+const API = "https://pluhjhzmqetlarvmetia.supabase.co/functions/v1/paystack";
+const $ = s => document.querySelector(s);
+const cedi = n => "GH₵ " + Number(n).toLocaleString("en-GH");
+
+async function call(body){
+  const res = await fetch(API, { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify(body) });
+  const out = await res.json();
+  if (!res.ok) throw new Error(out.error || "Something went wrong.");
+  return out;
+}
+
+if (new URLSearchParams(location.search).get("reference")){
+  $("#msg").textContent = "Thank you! Once your payment is confirmed, you will get an SMS.";
+  $("#find").hidden = true;
+}
+
+$("#find").onsubmit = async e => {
+  e.preventDefault();
+  $("#options").hidden = true;
+  $("#msg").textContent = "Searching...";
+  try {
+    const b = await call({ action:"lookup", phone:$("#phone").value });
+    if (!b.total){ $("#msg").textContent = "Your booking has no price yet. Please call 0540 413 454."; return; }
+    if (!b.balance){ $("#msg").textContent = "Your booking is fully paid. Thank you!"; return; }
+    $("#msg").textContent = "Here is your booking.";
+    $("#details").innerText = `${b.service}${b.date ? " on " + b.date : ""}\nPrice: ${cedi(b.total)}\nPaid: ${cedi(b.paid)}\nBalance: ${cedi(b.balance)}`;
+    $("#deposit").hidden = !b.deposit || b.deposit === b.balance;
+    $("#deposit").textContent = `Pay ${b.percent}% deposit: ${cedi(b.deposit)}`;
+    $("#full").textContent = `Pay full balance: ${cedi(b.balance)}`;
+    $("#options").hidden = false;
+  } catch (err){ $("#msg").textContent = err.message; }
+};
+
+["deposit","full"].forEach(choice => $("#" + choice).onclick = async () => {
+  $("#deposit").disabled = $("#full").disabled = true;
+  try {
+    const { url } = await call({ action:"pay", choice, phone:$("#phone").value });
+    location.href = url;
+  } catch (err){
+    $("#msg").textContent = err.message;
+    $("#deposit").disabled = $("#full").disabled = false;
+  }
+});
+</script>
+</body>
+</html>
