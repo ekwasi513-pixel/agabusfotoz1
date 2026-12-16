@@ -68,7 +68,7 @@
 <!-- DASHBOARD -->
 <main id="dashView" hidden>
   <div class="top">
-    <h1>Agabus <b>Fotoz</b> · Bookings</h1>
+    <h1>Agabus <b>Fotoz</b> · Bookings <small style="font:400 .7rem Poppins;color:var(--muted)">v4 payments</small></h1>
     <div><a class="btn btn-sm btn-ghost" href="index.html">View site</a> <button class="btn btn-sm" id="logout">Log out</button></div>
   </div>
   <div class="wrap">
@@ -84,6 +84,20 @@
       <button class="btn btn-sm btn-ghost" id="csv">Download CSV</button>
     </div>
     <p class="msg err" id="dashErr" hidden></p>
+    <div id="fixBox" hidden style="background:#3a1616;border:1px solid #8a2f2f;border-radius:14px;padding:1.1rem 1.2rem;margin-bottom:1.4rem">
+      <b style="color:#ffb3b3">Your database is missing the payment columns.</b>
+      <p style="font-size:.85rem;margin:.5rem 0">Copy the SQL below, paste it in Supabase &rarr; SQL Editor &rarr; Run, then click Re-check.</p>
+      <pre id="fixSql" style="white-space:pre-wrap;background:#12121a;border-radius:10px;padding:.8rem;font-size:.75rem;color:#e8e8f0;user-select:all">alter table public.bookings add column if not exists agreed_total numeric check (agreed_total >= 0);
+alter table public.bookings add column if not exists amount_paid numeric not null default 0 check (amount_paid >= 0);
+
+drop policy if exists "visitors can create bookings" on public.bookings;
+create policy "visitors can create bookings" on public.bookings for insert to anon
+  with check (status = 'new' and amount_paid = 0 and agreed_total is null);
+
+notify pgrst, 'reload schema';</pre>
+      <button class="btn btn-sm" id="copySql">Copy SQL</button> <button class="btn btn-sm btn-ghost" id="recheck">Re-check</button>
+      <p class="msg" id="probeMsg"></p>
+    </div>
 
     <div class="stats">
       <div class="stat"><strong id="sTotal">0</strong><span>People booked this month</span></div>
@@ -153,7 +167,18 @@ function showDash(){
 }
 $("#month").onchange = $("#mode").onchange = $("#refresh").onclick = () => load();
 
+async function probe(){
+  const { error } = await db.from("bookings").select("amount_paid,agreed_total").limit(1);
+  const bad = !!error;
+  $("#fixBox").hidden = !bad;
+  if (bad) $("#probeMsg").textContent = "Still missing. Supabase says: " + error.message;
+  return !bad;
+}
+$("#copySql").onclick = async () => { try{ await navigator.clipboard.writeText($("#fixSql").textContent); $("#copySql").textContent = "Copied ✓"; }catch(_){ alert("Select the SQL and copy it with Ctrl+C."); } };
+$("#recheck").onclick = async () => { $("#probeMsg").textContent = "Checking…"; if (await probe()){ toast("✓ Payment columns found. You can now add payments."); load(); } };
+
 async function load(){
+  await probe();
   const [y, m] = $("#month").value.split("-").map(Number), mode = $("#mode").value;
   const start = new Date(y, m-1, 1), end = new Date(y, m, 1);
   const pad = n => String(n).padStart(2,"0");
