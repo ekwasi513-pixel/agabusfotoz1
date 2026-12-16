@@ -211,10 +211,24 @@ function render(){
   });
 }
 
+let toastT;
+function toast(msg, bad){
+  let t = document.getElementById("toast");
+  if (!t){ t = document.createElement("div"); t.id = "toast";
+    t.style.cssText = "position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%);padding:.7rem 1.2rem;border-radius:12px;font-size:.9rem;z-index:99;box-shadow:0 8px 25px rgba(0,0,0,.5);max-width:90vw;text-align:center";
+    document.body.appendChild(t); }
+  t.style.background = bad ? "#5a1d1d" : "#16402a"; t.style.color = bad ? "#ffb3b3" : "#8df0b8";
+  t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, bad ? 9000 : 2500);
+}
 async function savePay(id, patch){
-  const { error } = await db.from("bookings").update(patch).eq("id", id);
-  if (error){ alert("Could not save: " + error.message); return load(); }
-  Object.assign(current.find(b => b.id === id), patch); render();
+  const { data, error } = await db.from("bookings").update(patch).eq("id", id).select();
+  if (error){ toast("Not saved: " + error.message, true); return load(); }
+  if (!data || !data.length){
+    toast("Not saved: the database refused the change. Log out, log in again, and make sure you ran the payment SQL.", true);
+    return load();
+  }
+  const b = current.find(x => x.id === id); Object.assign(b, data[0]); render();
+  toast("✓ Saved. Paid so far: " + cedi(+data[0].amount_paid || 0));
 }
 document.addEventListener("change", e => {
   const f = e.target.dataset && e.target.dataset.f; if (!f || !db) return;
@@ -224,7 +238,7 @@ document.addEventListener("change", e => {
 });
 function addPayment(id){
   const inp = document.getElementById("add-" + id), amt = Math.round(+inp.value);
-  if (!amt || amt <= 0) return alert("Type the amount received first.");
+  if (!amt || amt <= 0) return toast("Type the amount received first.", true);
   const b = current.find(x => x.id === id), t = totalOf(b), paid = (+b.amount_paid || 0) + amt;
   if (t != null && paid > t && !confirm(`This makes the total paid ${cedi(paid)}, more than the total ${cedi(t)}. Continue?`)) return;
   savePay(id, { amount_paid: paid });
