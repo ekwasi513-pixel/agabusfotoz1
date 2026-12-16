@@ -12,6 +12,8 @@ create table if not exists public.bookings (
   preferred_time   text check (char_length(preferred_time) <= 10),
   express          boolean not null default false,
   estimated_total  numeric,
+  agreed_total     numeric check (agreed_total >= 0),
+  amount_paid      numeric not null default 0 check (amount_paid >= 0),
   message          text check (char_length(message) <= 1000),
   status           text not null default 'new'
                    check (status in ('new','confirmed','completed','cancelled'))
@@ -26,7 +28,7 @@ alter table public.bookings enable row level security;
 drop policy if exists "visitors can create bookings" on public.bookings;
 create policy "visitors can create bookings"
   on public.bookings for insert to anon
-  with check (status = 'new');
+  with check (status = 'new' and amount_paid = 0 and agreed_total is null);
 
 -- Only a logged-in owner can read, update or delete bookings.
 drop policy if exists "owner can read"   on public.bookings;

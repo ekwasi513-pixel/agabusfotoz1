@@ -13,3 +13,7 @@ Every booking from the website form is saved there. The dashboard shows how many
 people booked each month, by service, with status, call and WhatsApp buttons.
 
 NEVER put the "service_role" key in config.js. Only the anon key.
+
+PAYMENT TRACKING (owner page)
+- New setup: supabase-setup.sql already includes it.
+- Already ran the old supabase-setup.sql earlier? Run supabase-payments-upgrade.sql once in the SQL Editor.
