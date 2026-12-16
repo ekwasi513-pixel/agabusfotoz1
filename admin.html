@@ -33,7 +33,6 @@
     th{color:var(--muted);font-weight:500;font-size:.75rem;text-transform:uppercase;letter-spacing:1px}
     td select{background:#12121a;color:#fff;border:1px solid #33333f;border-radius:8px;padding:.3rem;font:inherit}
     td a{color:var(--gold)}
-    .del{background:none;border:1px solid #ff7b7b;color:#ff7b7b;border-radius:8px;padding:.25rem .7rem;font:inherit;cursor:pointer;margin-top:.5rem}
     .tag{display:inline-block;padding:.1rem .6rem;border-radius:999px;font-size:.7rem}
     .empty{color:var(--muted);text-align:center;padding:1.6rem}
     .msg{font-size:.85rem;margin-top:.8rem}.msg.err{color:#ff7b7b}
@@ -73,7 +72,6 @@
       </label>
       <button class="btn btn-sm btn-ghost" id="refresh">Refresh</button>
       <button class="btn btn-sm btn-ghost" id="csv">Download CSV</button>
-      <button class="btn btn-sm btn-ghost" id="delAll">Delete all shown</button>
     </div>
     <p class="msg err" id="dashErr" hidden></p>
 
@@ -170,7 +168,7 @@ function render(){
       <td>${esc(b.preferred_date || "-")}${b.preferred_time ? "<br><small>" + esc(b.preferred_time) + "</small>" : ""}</td>
       <td>${b.estimated_total ? cedi(b.estimated_total) : "-"}</td>
       <td><select data-id="${esc(b.id)}">${["new","confirmed","completed","cancelled"].map(s => `<option ${s===b.status?"selected":""}>${s}</option>`).join("")}</select></td>
-      <td><a href="tel:${esc(b.phone)}">Call</a> · <a target="_blank" rel="noopener" href="https://wa.me/${wa}">WhatsApp</a><br><button type="button" class="del" data-del="${esc(b.id)}">Delete</button></td>
+      <td><a href="tel:${esc(b.phone)}">Call</a> · <a target="_blank" rel="noopener" href="https://wa.me/${wa}">WhatsApp</a></td>
     </tr>`;}).join("") : '<tr><td colspan="7" class="empty">No bookings found for this period.</td></tr>';
 
   document.querySelectorAll("td select[data-id]").forEach(sel => sel.onchange = async () => {
@@ -178,28 +176,7 @@ function render(){
     if (error){ alert("Could not update: " + error.message); return load(); }
     current.find(b => b.id === sel.dataset.id).status = sel.value; render();
   });
-
-  document.querySelectorAll("button[data-del]").forEach(btn => btn.onclick = () => {
-    const b = current.find(x => x.id === btn.dataset.del);
-    if (confirm(`Delete the booking from ${b.name}? This cannot be undone.`)) remove([b.id]);
-  });
 }
-
-async function remove(ids){
-  let done = 0;
-  for (let i = 0; i < ids.length; i += 100){
-    const { data, error } = await db.from("bookings").delete().in("id", ids.slice(i, i + 100)).select("id");
-    if (error){ alert("Could not delete: " + error.message); return load(); }
-    done += data.length;
-  }
-  if (done < ids.length) alert(`Only ${done} of ${ids.length} bookings were deleted.`);
-  load();
-}
-
-$("#delAll").onclick = () => {
-  if (!current.length) return alert("There are no bookings to delete.");
-  if (confirm(`Delete all ${current.length} bookings shown? This cannot be undone.`)) remove(current.map(b => b.id));
-};
 
 $("#csv").onclick = () => {
   const cols = ["created_at","name","phone","email","service","package","preferred_date","preferred_time","express","estimated_total","status","message"];

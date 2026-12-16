@@ -51,43 +51,37 @@ const GALLERY_ALL = GALLERY.filter((g, n) => GALLERY.findIndex(x => x.file === g
 
 /* ---------- Pricing (from the price guide) ---------- */
 const PRICING = {
-  outdoor: {
-    label:"Outdoor", express:100,
+  event: {
+    label:"Events", express:0, hasVideo:true, deposit:0.7,
     packs:[
-      { name:"Pack 1", price:300, items:["2 Outfits","6 Pictures"] },
-      { name:"Pack 2", price:500, items:["3 Outfits","10 Pictures"], pop:true },
-      { name:"Pack 3", price:600, items:["4 Outfits","12 Pictures"] }
+      { name:"Funeral · Pack 1", p:1500, pv:2500, items:["1 Day","Pen drive"] },
+      { name:"Funeral · Pack 2", p:2000, pv:4000, items:["2 Days","Pen drive"], pop:true },
+      { name:"Funeral · Pack 3", p:2000, pv:6000, items:["2 Days","Pen drive","Drone service"] },
+      { name:"Thanksgiving Service", p:1500, items:["50 Edited softcopies","5 Retouch softcopies","Pen drive","16×20 Picture frame"] }
     ],
-    notes:["50% upfront payment required to secure a slot.",
+    notes:["Church programs and other events will be communicated.",
+      "70% payment required to secure your booking; balance before or on the event day.",
+      "All projects are delivered within 1 week.",
+      "Cancelling within 24 hours: 10% of the amount paid is deducted as a penalty.",
+      "All items are released after final payment.",
+      "Money paid is not refundable."]
+  },
+  studio: {
+    label:"Studio", express:100, deposit:0.5,
+    packs:[
+      { name:"Pack 1", price:250, items:["2 Outfits", "6 Pictures"] },
+      { name:"Pack 2", price:450, items:["3 Outfits", "10 Pictures"], pop:true },
+      { name:"Pack 3", price:550, items:["4 Outfits", "12 Pictures"] }
+    ],
+    notes:[
+      "50% upfront payment required to secure a slot.",
       "Book at least 4 days in advance (3 days editing process).",
       "Express shoot (1, 2 or 3 days to the event/birthday): extra GH₵ 100.",
       "Clients receive their work a day before their birthday.",
       "Money paid is not refundable."]
   },
-  kids: {
-    label:"Kids", express:150,
-    packs:[
-      { name:"Pack 1", price:350, items:["2 Outfits","6 Pictures"] },
-      { name:"Pack 2", price:550, items:["3 Outfits","10 Pictures"], pop:true },
-      { name:"Pack 3", price:650, items:["4 Outfits","12 Pictures"] }
-    ],
-    notes:["50% upfront payment required to secure a slot.",
-      "Book at least 4 days in advance (3 days editing process).",
-      "Express shoot (1, 2 or 3 days to the event/birthday): extra GH₵ 150.",
-      "Clients receive their work a day before their birthday.",
-      "Money paid is not refundable."]
-  },
-  graduation: {
-    label:"Graduation", express:0,
-    packs:[
-      { name:"Basic Pack",  price:200, items:["2 Retouch","3 Edited Pictures"] },
-      { name:"Silver Pack", price:350, items:["3 Retouch","4 Edited Pictures"], pop:true },
-      { name:"Gold Pack",   price:450, items:["4 Retouch","6 Edited Pictures"] }
-    ],
-    notes:["50% upfront payment required to secure a slot.","Money paid is not refundable."]
-  },
   wedding: {
-    label:"Wedding & Engagement", express:0, hasVideo:true,
+    label:"Wedding & Engagement", express:0, hasVideo:true, deposit:0.7,
     packs:[
       { name:"Pack 1", p:1500, pv:2500, items:["1 Day","1 × 16×20 Picture Frame","50 Edited Softcopies","5 Retouch Softcopies","Pen drive","Thank you flyer"] },
       { name:"Pack 2", p:2000, pv:3000, items:["2 Days","1 × 16×20 Picture Frame","80 Edited Softcopies","10 Retouch Softcopies","Pen drive","Thank you flyer"] },
@@ -98,6 +92,70 @@ const PRICING = {
       "Retouched pictures: 3 days. Full project: 3 weeks.",
       "Cancelling within 24 hours: 10% of the amount paid is deducted as a penalty.",
       "All items are released after final payment.",
+      "Money paid is not refundable."]
+  },
+  outdoor: {
+    label:"Outdoor", express:100, deposit:0.5,
+    packs:[
+      { name:"Pack 1", price:300, items:["2 Outfits", "6 Pictures"] },
+      { name:"Pack 2", price:500, items:["3 Outfits", "10 Pictures"], pop:true },
+      { name:"Pack 3", price:600, items:["4 Outfits", "12 Pictures"] }
+    ],
+    notes:[
+      "50% upfront payment required to secure a slot.",
+      "Book at least 4 days in advance (3 days editing process).",
+      "Express shoot (1, 2 or 3 days to the event/birthday): extra GH₵ 100.",
+      "Clients receive their work a day before their birthday.",
+      "Money paid is not refundable."]
+  },
+  kids: {
+    label:"Kids", express:150, deposit:0.5,
+    packs:[
+      { name:"Pack 1", price:350, items:["2 Outfits", "6 Pictures"] },
+      { name:"Pack 2", price:550, items:["3 Outfits", "10 Pictures"], pop:true },
+      { name:"Pack 3", price:650, items:["4 Outfits", "12 Pictures"] }
+    ],
+    notes:[
+      "50% upfront payment required to secure a slot.",
+      "Book at least 4 days in advance (3 days editing process).",
+      "Express shoot (1, 2 or 3 days to the event/birthday): extra GH₵ 150.",
+      "Clients receive their work a day before their birthday.",
+      "Money paid is not refundable."]
+  },
+  model: {
+    label:"Model", express:100, deposit:0.5,
+    packs:[
+      { name:"Pack 1", price:400, items:["2 Outfits", "6 Pictures"] },
+      { name:"Pack 2", price:650, items:["3 Outfits", "10 Pictures"], pop:true }
+    ],
+    notes:[
+      "50% upfront payment required to secure a slot.",
+      "Book at least 4 days in advance (3 days editing process).",
+      "Express shoot (1, 2 or 3 days to the event/birthday): extra GH₵ 100.",
+      "Clients receive their work a day before their birthday.",
+      "Money paid is not refundable."]
+  },
+  graduation: {
+    label:"Graduation", express:0, deposit:0.5,
+    packs:[
+      { name:"Basic Pack",  price:200, items:["2 Retouch","3 Edited Pictures"] },
+      { name:"Silver Pack", price:350, items:["3 Retouch","4 Edited Pictures"], pop:true },
+      { name:"Gold Pack",   price:450, items:["4 Retouch","6 Edited Pictures"] }
+    ],
+    notes:["50% upfront payment required to secure a slot.","Money paid is not refundable."]
+  },
+  maternity: {
+    label:"Maternity", express:100, deposit:0.5,
+    packs:[
+      { name:"Pack 1", price:350, items:["2 Outfits", "6 Pictures"] },
+      { name:"Pack 2", price:550, items:["3 Outfits", "10 Pictures"], pop:true },
+      { name:"Pack 3", price:650, items:["4 Outfits", "12 Pictures"] }
+    ],
+    notes:[
+      "50% upfront payment required to secure a slot.",
+      "Book at least 4 days in advance (3 days editing process).",
+      "Express shoot (1, 2 or 3 days to the event/birthday): extra GH₵ 100.",
+      "Clients receive their work a day before their birthday.",
       "Money paid is not refundable."]
   }
 };
@@ -210,7 +268,7 @@ addEventListener("keydown", e => { if (e.key === "Escape") $("#lightbox").hidden
 /* ---------- Pricing tabs ---------- */
 (function pricing(){
   const tabs = $("#priceTabs"), cards = $("#priceCards"), notes = $("#priceNotes"), tog = $("#wedToggle");
-  let cur = "outdoor", mode = "p";
+  let cur = Object.keys(PRICING)[0], mode = "p";
   Object.entries(PRICING).forEach(([k, v]) => {
     const b = document.createElement("button");
     b.className = "chip" + (k === cur ? " active" : ""); b.textContent = v.label;
@@ -227,14 +285,14 @@ addEventListener("keydown", e => { if (e.key === "Escape") $("#lightbox").hidden
     cards.innerHTML = d.packs.map((p, n) => `
       <div class="price ${p.pop ? "pop" : ""}" style="animation-delay:${n*.08}s">
         <h3>${p.name}</h3>
-        <div class="amt">${cedi(d.hasVideo ? p[mode] : p.price)}${d.hasVideo ? `<br><small>${mode === "p" ? "Pictures only" : "Pictures & videos"}</small>` : ""}</div>
+        <div class="amt">${cedi(d.hasVideo ? ((mode === "pv" && p.pv) ? p.pv : p.p) : p.price)}${d.hasVideo ? `<br><small>${(mode === "pv" && p.pv) ? "Pictures & videos" : "Pictures only"}</small>` : ""}</div>
         <ul>${p.items.map(i => `<li>${i}</li>`).join("")}</ul>
         <a href="#booking" class="btn btn-sm" data-svc="${cur}" data-pack="${n}">Book ${p.name}</a>
       </div>`).join("");
     cards.querySelectorAll("a[data-svc]").forEach(a => a.onclick = () => {
       $("#fService").value = a.dataset.svc; fillPackages();
       const opts = [...$("#fPackage").options].filter(o => o.dataset.idx === a.dataset.pack);
-      const want = (d.hasVideo && mode === "pv") ? opts.find(o => o.dataset.vid === "1") : opts.find(o => o.dataset.vid !== "1");
+      const want = (d.hasVideo && mode === "pv" && opts.find(o => o.dataset.vid === "1")) || opts.find(o => o.dataset.vid !== "1");
       if (want) $("#fPackage").value = want.value;
       updateEstimate();
     });
@@ -256,7 +314,7 @@ function fillPackages(){
   d.packs.forEach((p, n) => {
     if (d.hasVideo){
       const a = new Option(`${p.name} – Pictures only (${cedi(p.p)})`, `${p.name} Pictures only|${p.p}`); a.dataset.idx = n; fPackage.add(a);
-      const b = new Option(`${p.name} – Pictures & Videos (${cedi(p.pv)})`, `${p.name} Pictures & Videos|${p.pv}`); b.dataset.idx = n; b.dataset.vid = "1"; fPackage.add(b);
+      if (p.pv){ const b = new Option(`${p.name} – Pictures & Videos (${cedi(p.pv)})`, `${p.name} Pictures & Videos|${p.pv}`); b.dataset.idx = n; b.dataset.vid = "1"; fPackage.add(b); }
     } else {
       const o = new Option(`${p.name} – ${p.items.join(", ")} (${cedi(p.price)})`, `${p.name}|${p.price}`); o.dataset.idx = n; fPackage.add(o);
     }
@@ -267,7 +325,7 @@ function estimate(){
   if (!d || fPackage.value === "custom") return null;
   const base = +fPackage.value.split("|")[1];
   const extra = $("#fExpress").value === "Yes" ? d.express : 0;
-  const dep = fService.value === "wedding" ? 0.7 : 0.5;
+  const dep = d.deposit || 0.5;
   return { base, extra, total: base + extra, deposit: Math.round((base + extra) * dep), pct: dep * 100 };
 }
 function updateEstimate(){
